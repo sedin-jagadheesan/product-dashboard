@@ -1,5 +1,27 @@
-<div>
-  <h3>{{ product.name }}</h3>
-  <p>{{ product.price }}</p>
-  <p>{{ product.description }}</p>
+<div class="product-card" [ngStyle]="borderStyle">
+  <div class="product-image-container">
+    <img [src]="product.imageUrl" [alt]="product.name" class="product-image">
+    <span class="category-badge">{{ product.category }}</span>
+  </div>
+  
+  <div class="product-content">
+    <div class="header">
+      <h3 class="product-name">{{ product.name }}</h3>
+      <p class="product-price">{{ product.price | currencyFormatter }}</p>
+    </div>
+    
+    <p class="product-description">{{ product.description }}</p>
+    
+    <div class="rating-section">
+      <app-star-rating [rating]="product.rating" [readonly]="true"></app-star-rating>
+      <span class="added-date">Added {{ product.addedDate | timeAgo }}</span>
+    </div>
+    
+    <div class="footer">
+      <span class="stock-badge" [ngClass]="{'out-of-stock': product.stockCount === 0, 'low-stock': product.stockCount > 0 && product.stockCount < 5, 'in-stock': product.stockCount >= 5}">
+        {{ stockStatus }}
+      </span>
+      <button class="view-btn" [disabled]="product.stockCount === 0">Add to Cart</button>
+    </div>
+  </div>
 </div>
