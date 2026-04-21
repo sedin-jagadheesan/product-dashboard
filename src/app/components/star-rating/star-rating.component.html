@@ -1,3 +1,7 @@
-<span *ngFor="let star of [1,2,3,4,5]" (click)="rate(star)">
-  ★
-</span>
+<div class="star-container" [class.readonly]="readonly">
+  <span *ngFor="let star of stars" 
+        class="star" 
+        [ngClass]="{'filled': star <= rating}"
+        (click)="rate(star)">
+  </span>
+</div>

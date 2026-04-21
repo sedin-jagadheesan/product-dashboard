@@ -4,6 +4,8 @@ export interface Product {
   price: number;
   description: string;
   stockCount: number;
-  addedDate: Date;
+  addedDate: Date | string;
   rating: number;
+  category: string;
+  imageUrl: string;
 }

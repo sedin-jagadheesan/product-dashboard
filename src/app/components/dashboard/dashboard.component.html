@@ -1,0 +1,57 @@
+<div class="dashboard-container">
+  <header class="dashboard-header">
+    <div class="header-main">
+      <h1>Product Dashboard</h1>
+      <p class="subtitle">Manage and discover premium products with ease</p>
+    </div>
+    
+    <div class="search-bar">
+      <div class="search-input-wrapper">
+        <span class="search-icon"></span>
+        <input type="text" 
+               [value]="searchTerm()" 
+               (input)="updateSearch($event)" 
+               placeholder="Search products, descriptions, or categories">
+      </div>
+    </div>
+  </header>
+
+  <div class="controls-section">
+    <div class="filter-group">
+      <span class="label">Filter Stock:</span>
+      <div class="btn-toggle">
+        <button [class.active]="filterStock() === 'all'" (click)="filterStock.set('all')">All</button>
+        <button [class.active]="filterStock() === 'in-stock'" (click)="filterStock.set('in-stock')">In Stock</button>
+        <button [class.active]="filterStock() === 'out-of-stock'" (click)="filterStock.set('out-of-stock')">Out of Stock</button>
+      </div>
+    </div>
+
+    <div class="sort-group">
+      <span class="label">Sort By:</span>
+      <button (click)="setSort('name')" [class.active]="sortBy() === 'name'">
+        Name {{ sortBy() === 'name' ? (sortOrder() === 'asc' ? '↑' : '↓') : '' }}
+      </button>
+      <button (click)="setSort('price')" [class.active]="sortBy() === 'price'">
+        Price {{ sortBy() === 'price' ? (sortOrder() === 'asc' ? '↑' : '↓') : '' }}
+      </button>
+      <button (click)="setSort('rating')" [class.active]="sortBy() === 'rating'">
+        Rating {{ sortBy() === 'rating' ? (sortOrder() === 'asc' ? '↑' : '↓') : '' }}
+      </button>
+    </div>
+  </div>
+
+  <main class="products-grid-container">
+    <div *ngIf="filteredProducts().length > 0; else emptyState" class="products-grid">
+      <app-product-card *ngFor="let product of filteredProducts()" [product]="product"></app-product-card>
+    </div>
+    
+    <ng-template #emptyState>
+      <div class="empty-state">
+        <span class="empty-icon"></span>
+        <h3>No products match your search</h3>
+        <p>Try adjusting your filters or search terms to find what you're looking for.</p>
+        <button class="reset-btn" (click)="searchTerm.set(''); filterStock.set('all')">Clear All Filters</button>
+      </div>
+    </ng-template>
+  </main>
+</div>

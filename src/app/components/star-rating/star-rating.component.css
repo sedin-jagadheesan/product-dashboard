@@ -1,0 +1,27 @@
+.star-container {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.star {
+  font-size: 1.5rem;
+  color: #475569;
+  cursor: pointer;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.star:hover {
+  transform: scale(1.2);
+}
+
+.star.filled {
+  color: #fbbf24;
+}
+
+.readonly .star {
+  cursor: default;
+}
+
+.readonly .star:hover {
+  transform: none;
+}
